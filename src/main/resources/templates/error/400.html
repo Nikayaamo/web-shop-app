@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(title='Bad Request', content=~{::content})}">
+<body>
+    <th:block th:fragment="content">
+        <div class="container my-5 text-center">
+            <div class="error-container">
+                <h1 style="font-size: 5rem; color: #f39c12; font-weight: 700;">400</h1>
+                <h2 style="color: var(--primary-color); margin-bottom: 20px;">Bad Request</h2>
+                <p style="font-size: 1.1rem; color: var(--text-color); margin-bottom: 30px;">
+                    Something went wrong with your request. Please check your input and try again.
+                </p>
+                <p th:if="${message}" style="color: #e74c3c; margin-bottom: 20px;">
+                    <strong>Error details:</strong> <span th:text="${message}"></span>
+                </p>
+                <p style="color: #7f8c8d; font-size: 0.95rem; margin-bottom: 30px;">
+                    <small th:text="'Timestamp: ' + ${#temporals.format(timestamp, 'yyyy-MM-dd HH:mm:ss')}"></small>
+                </p>
+                <div>
+                    <a href="/" class="btn btn-primary btn-lg me-2">
+                        <i class="bi bi-house"></i> Go Home
+                    </a>
+                    <a href="javascript:history.back()" class="btn btn-outline-primary btn-lg">
+                        <i class="bi bi-arrow-left"></i> Go Back
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            .error-container {
+                padding: 60px 30px;
+                background: linear-gradient(180deg, rgba(243,233,249,0.5) 0%, rgba(251,248,254,0.5) 100%);
+                border-radius: 20px;
+                border: 1px solid rgba(108,91,123,0.1);
+            }
+        </style>
+    </th:block>
+</body>
+</html>

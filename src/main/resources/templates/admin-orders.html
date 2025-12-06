@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(title='All Orders', content=~{::content})}">
+<body>
+    <th:block th:fragment="content">
+        <div class="container my-5">
+            <h2>All Orders (Admin)</h2>
+            <div th:if="${orders == null or #lists.isEmpty(orders)}">
+                <div class="alert alert-info">No orders yet.</div>
+            </div>
+            <div th:if="${orders != null}">
+                <div class="list-group">
+                    <a th:each="o : ${orders}" th:href="@{/admin/orders/{id}(id=${o.id})}" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">Order #<span th:text="${o.id}"></span></h5>
+                            <small th:text="${#temporals.format(o.createdAt, 'yyyy-MM-dd HH:mm')}"></small>
+                        </div>
+                        <p class="mb-1">User: <span th:text="${o.user != null ? o.user.username : 'guest'}"></span></p>
+                        <p class="mb-1">Total: <strong th:text="'$' + ${#numbers.formatDecimal(o.totalPrice,1,2)}">$0.00</strong></p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </th:block>
+</body>
+</html>

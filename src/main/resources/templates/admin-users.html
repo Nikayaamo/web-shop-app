@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(title='User Management', content=~{::content})}">
+<body>
+    <th:block th:fragment="content">
+        <div class="container my-5">
+            <h2>Users (Admin)</h2>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Enabled</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="u : ${users}">
+                            <td th:text="${u.id}"></td>
+                            <td th:text="${u.username}"></td>
+                            <td th:text="${u.email}"></td>
+                            <td th:text="${u.role}"></td>
+                            <td th:text="${u.enabled}"></td>
+                            <td>
+                                <form th:action="@{/admin/users/{id}/toggle(id=${u.id})}" method="post" style="display:inline">
+                                    <button class="btn btn-sm btn-warning" type="submit" th:text="${u.enabled} ? 'Disable' : 'Enable'"></button>
+                                </form>
+                                <form th:action="@{/admin/users/{id}/promote(id=${u.id})}" method="post" style="display:inline">
+                                    <button class="btn btn-sm btn-success" type="submit">Promote</button>
+                                </form>
+                                <form th:action="@{/admin/users/{id}/demote(id=${u.id})}" method="post" style="display:inline">
+                                    <button class="btn btn-sm btn-secondary" type="submit">Demote</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <a class="btn btn-outline-primary" th:href="@{/admin/orders/export}">Export Orders CSV</a>
+        </div>
+    </th:block>
+</body>
+</html>

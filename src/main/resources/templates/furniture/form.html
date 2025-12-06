@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(title=${furnitureItem.id != null ? 'Edit Item' : 'Add New Item'}, content=~{::content})}">
+<body>
+    <th:block th:fragment="content">
+        <div class="container my-5">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 th:text="${furnitureItem.id != null ? 'Edit Furniture Item' : 'Add New Furniture Item'}">
+                                Add New Furniture Item
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <form th:action="${furnitureItem.id != null ? '/furniture/' + furnitureItem.id + '/edit' : '/furniture/new'}" 
+                                  th:object="${furnitureItem}" method="post">
+                                
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="name" th:field="*{name}" required>
+                                    <div th:if="${#fields.hasErrors('name')}" class="text-danger" th:errors="*{name}">Error</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="description" class="form-label">Description</label>
+                                    <textarea class="form-control" id="description" th:field="*{description}" rows="3"></textarea>
+                                    <div th:if="${#fields.hasErrors('description')}" class="text-danger" th:errors="*{description}">Error</div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="price" class="form-label">Price <span class="text-danger">*</span></label>
+                                        <input type="number" class="form-control" id="price" th:field="*{price}" step="0.01" min="0.01" required>
+                                        <div th:if="${#fields.hasErrors('price')}" class="text-danger" th:errors="*{price}">Error</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="stockQuantity" class="form-label">Stock Quantity <span class="text-danger">*</span></label>
+                                        <input type="number" class="form-control" id="stockQuantity" th:field="*{stockQuantity}" min="0" required>
+                                        <div th:if="${#fields.hasErrors('stockQuantity')}" class="text-danger" th:errors="*{stockQuantity}">Error</div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="material" class="form-label">Material <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="material" th:field="*{material}" required>
+                                        <div th:if="${#fields.hasErrors('material')}" class="text-danger" th:errors="*{material}">Error</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="color" class="form-label">Color <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="color" th:field="*{color}" required>
+                                        <div th:if="${#fields.hasErrors('color')}" class="text-danger" th:errors="*{color}">Error</div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="categoryId" class="form-label">Category <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="categoryId" th:field="*{category.id}" required>
+                                        <option value="">Select a category</option>
+                                        <option th:each="cat : ${categories}" 
+                                                th:value="${cat.id}" 
+                                                th:text="${cat.name}"
+                                                >Category</option>
+                                    </select>
+                                    <div th:if="${#fields.hasErrors('category')}" class="text-danger" th:errors="*{category}">Error</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="imageUrl" class="form-label">Main Image URL</label>
+                                    <input type="text" class="form-control" id="imageUrl" th:field="*{imageUrl}" placeholder="filename.jpg or https://example.com/image.jpg">
+                                    <small class="form-text text-muted">Enter full URL (starts with http) OR filename if in /images/furntimgs/</small>
+                                    <div th:if="${#fields.hasErrors('imageUrl')}" class="text-danger" th:errors="*{imageUrl}">Error</div>
+                                </div>
+
+                                <!-- Gallery Images -->
+                                <div class="card mb-4">
+                                    <div class="card-header bg-light">
+                                        <h5 class="mb-0">Gallery Images (Additional)</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label for="imageUrl2" class="form-label">Image 2</label>
+                                            <input type="text" class="form-control" id="imageUrl2" th:field="*{imageUrl2}">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="imageUrl3" class="form-label">Image 3</label>
+                                            <input type="text" class="form-control" id="imageUrl3" th:field="*{imageUrl3}">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="imageUrl4" class="form-label">Image 4</label>
+                                            <input type="text" class="form-control" id="imageUrl4" th:field="*{imageUrl4}">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Characteristics -->
+                                <div class="card mb-4">
+                                    <div class="card-header bg-light">
+                                        <h5 class="mb-0">Product Characteristics</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="width" class="form-label">Width (e.g., 120 cm)</label>
+                                                <input type="text" class="form-control" id="width" th:field="*{width}">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="depth" class="form-label">Depth (e.g., 80 cm)</label>
+                                                <input type="text" class="form-control" id="depth" th:field="*{depth}">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="height" class="form-label">Height (e.g., 90 cm)</label>
+                                                <input type="text" class="form-control" id="height" th:field="*{height}">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="weight" class="form-label">Weight (e.g., 45 kg)</label>
+                                                <input type="text" class="form-control" id="weight" th:field="*{weight}">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="upholstery" class="form-label">Upholstery Material</label>
+                                                <input type="text" class="form-control" id="upholstery" th:field="*{upholstery}">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="country" class="form-label">Country of Origin</label>
+                                                <input type="text" class="form-control" id="country" th:field="*{country}">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="warranty" class="form-label">Warranty (e.g., 2 years)</label>
+                                                <input type="text" class="form-control" id="warranty" th:field="*{warranty}">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="maxLoad" class="form-label">Max Load (e.g., 150 kg)</label>
+                                                <input type="text" class="form-control" id="maxLoad" th:field="*{maxLoad}">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Product Flags -->
+                                <div class="card mb-4">
+                                    <div class="card-header bg-light">
+                                        <h5 class="mb-0">Product Flags & Discounts</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="bestseller" th:field="*{bestseller}">
+                                                    <label class="form-check-label" for="bestseller">Bestseller</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="isNew" th:field="*{isNew}">
+                                                    <label class="form-check-label" for="isNew">New Item</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" id="inStock" th:field="*{inStock}" checked>
+                                                    <label class="form-check-label" for="inStock">In Stock</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="discountPercent" class="form-label">Discount %</label>
+                                                <input type="number" class="form-control" id="discountPercent" th:field="*{discountPercent}" min="0" max="100">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                    <a href="/furniture" class="btn btn-secondary">
+                                        <i class="bi bi-x-circle"></i> Cancel
+                                    </a>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-check-circle"></i> 
+                                        <span th:text="${furnitureItem.id != null ? 'Update' : 'Create'}">Create</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </th:block>
+</body>
+</html>
+

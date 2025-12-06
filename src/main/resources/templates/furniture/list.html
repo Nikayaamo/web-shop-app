@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:replace="~{layout :: layout(title='All Furniture', content=~{::content})}">
+<body>
+    <th:block th:fragment="content">
+        <div class="container my-5">
+            <div class="row mb-4">
+                <div class="col-md-8">
+                    <h1><i class="bi bi-grid"></i> All Furniture</h1>
+                </div>
+                <div class="col-md-4 text-end" sec:authorize="hasRole('ADMIN')">
+                    <a href="/furniture/new" class="btn btn-primary">
+                        <i class="bi bi-plus-circle"></i> Add New Item
+                    </a>
+                </div>
+            </div>
+
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h5 class="mb-0"><i class="bi bi-funnel"></i> Filters</h5>
+                        <a href="/furniture" class="btn btn-sm btn-outline-secondary">
+                            <i class="bi bi-arrow-clockwise"></i> Reset
+                        </a>
+                    </div>
+                    <form method="get" action="/furniture" class="row g-2">
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+                            <label class="form-label small">Search</label>
+                            <input type="text" name="search" class="form-control form-control-sm" th:value="${searchTerm}" placeholder="By name...">
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+                            <label class="form-label small">Category</label>
+                            <select name="categoryId" class="form-select form-select-sm">
+                                <option value="">All</option>
+                                <option th:each="cat : ${categories}" 
+                                        th:value="${cat.id}" 
+                                        th:text="${cat.name}"
+                                        th:selected="${selectedCategoryId == cat.id}"></option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+                            <label class="form-label small">Min Price</label>
+                            <input type="number" name="minPrice" class="form-control form-control-sm" step="10" placeholder="$0">
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+                            <label class="form-label small">Max Price</label>
+                            <input type="number" name="maxPrice" class="form-control form-control-sm" step="10" placeholder="$5000">
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+                            <label class="form-label small">Material</label>
+                            <select name="material" class="form-select form-select-sm">
+                                <option value="">Any</option>
+                                <option value="wood">Wood</option>
+                                <option value="metal">Metal</option>
+                                <option value="leather">Leather</option>
+                                <option value="fabric">Fabric</option>
+                                <option value="plastic">Plastic</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-2 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary btn-sm w-100">
+                                <i class="bi bi-search"></i> Filter
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="row">
+                <div th:if="${items.isEmpty()}" class="col-12">
+                    <div class="alert alert-info text-center">
+                        <i class="bi bi-info-circle"></i> No furniture items found.
+                    </div>
+                </div>
+                <div th:each="item : ${items}" class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+                    <div th:replace="~{fragments/furniture-card :: card(${item})}"></div>
+                </div>
+            </div>
+            
+                <nav th:if="${totalPages > 1}" aria-label="Page navigation" class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                            <a class="page-link" th:href="@{/furniture(page=${currentPage - 1}, size=${pageSize}, search=${searchTerm}, categoryId=${selectedCategoryId})}" aria-label="Previous">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
+                        <li class="page-item" th:each="i : ${#numbers.sequence(0, totalPages - 1)}" th:classappend="${i == currentPage} ? 'active'">
+                            <a class="page-link" th:href="@{/furniture(page=${i}, size=${pageSize}, search=${searchTerm}, categoryId=${selectedCategoryId})}" th:text="${i + 1}">1</a>
+                        </li>
+                        <li class="page-item" th:classappend="${currentPage + 1 >= totalPages} ? 'disabled'">
+                            <a class="page-link" th:href="@{/furniture(page=${currentPage + 1}, size=${pageSize}, search=${searchTerm}, categoryId=${selectedCategoryId})}" aria-label="Next">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+        </div>
+    </th:block>
+</body>
+</html>
+

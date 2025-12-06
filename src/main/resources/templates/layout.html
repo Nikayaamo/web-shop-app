@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:fragment="layout (title, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" th:content="${description != null ? description : 'Premium furniture and interior design solutions for your home. Explore our collection of modern, classic, and contemporary furniture pieces.'}">
+    <meta name="keywords" content="furniture, interior design, home decor, modern furniture, classic furniture, contemporary furniture">
+    <meta name="theme-color" content="#8B4513">
+    <meta name="author" content="Furniture Store">
+    <meta property="og:title" th:content="${title != null ? title + ' - Furniture & Interior Design' : 'Furniture & Interior Design'}">
+    <meta property="og:description" th:content="${description != null ? description : 'Premium furniture and interior design solutions for your home.'}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Furniture & Interior Design">
+    <link rel="canonical" th:href="${baseUrl}">
+    <title th:text="${title != null ? title + ' - Furniture & Interior Design' : 'Furniture & Interior Design'}">Furniture & Interior Design</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #6C5B7B; /* soft purple */
+            --secondary-color: #C06C84; /* rose */
+            --accent-color: #F8B195; /* peach */
+            --muted-color: #F3E9F9; /* very light lavender */
+            --card-gradient-start: #ffffff;
+            --card-gradient-end: #F7F3FB;
+            --text-color: #2b2b2b;
+            --light-color: #FBF8FE;
+        }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, var(--muted-color) 0%, var(--light-color) 100%);
+            color: var(--text-color);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .navbar {
+            background: linear-gradient(90deg, rgba(108,91,123,0.95) 0%, rgba(192,108,132,0.95) 100%);
+            box-shadow: 0 6px 20px rgba(108,91,123,0.08);
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            color: white !important;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 18px;
+            background: linear-gradient(180deg, var(--card-gradient-start), var(--card-gradient-end));
+            box-shadow: 0 8px 24px rgba(99, 70, 123, 0.06);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            overflow: hidden;
+            border: 1px solid rgba(99,70,123,0.04);
+        }
+        
+        .card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 18px 40px rgba(99,70,123,0.12);
+        }
+        
+        .card-img-top {
+            height: 250px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--accent-color) 100%);
+            position: relative;
+        }
+        
+        .card-img-top img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            padding: 10px 20px;
+            box-shadow: 0 6px 18px rgba(192,108,132,0.12);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+        }
+
+        .btn-primary:hover, .btn-primary:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(192,108,132,0.16);
+            opacity: 0.98;
+        }
+
+        .btn-outline-primary {
+            border-radius: 12px;
+            border: 1px solid rgba(108,91,123,0.12);
+            color: var(--primary-color);
+            background: transparent;
+            padding: 8px 14px;
+        }
+        
+        .btn-danger {
+            border-radius: 25px;
+            padding: 10px 25px;
+        }
+        
+        .btn-success {
+            border-radius: 25px;
+            padding: 10px 25px;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(192,108,132,0.95) 0%, rgba(248,177,149,0.9) 100%);
+            color: white;
+            padding: 64px 0;
+            text-align: center;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+        
+        .hero-section h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+        
+        .hero-section p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+        
+        .price-tag {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #4b2b5a;
+        }
+        
+        .badge-custom {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            padding: 12px;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(139, 69, 19, 0.25);
+        }
+        
+        .alert {
+            border-radius: 10px;
+        }
+        
+        .category-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin: 5px;
+        }
+        
+        /* Mobile optimization */
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2rem;
+                margin-bottom: 15px;
+            }
+            
+            .hero-section p {
+                font-size: 1rem;
+            }
+            
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+            
+            .card-title {
+                font-size: 1rem;
+            }
+            
+            .price-tag {
+                font-size: 1.2rem;
+            }
+            
+            .btn {
+                font-size: 0.875rem;
+                padding: 0.4rem 0.8rem;
+            }
+            
+            .form-label {
+                font-size: 0.875rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .hero-section {
+                padding: 40px 0;
+            }
+            
+            .hero-section h1 {
+                font-size: 1.5rem;
+            }
+            
+            .card-img-top {
+                height: 150px !important;
+            }
+            
+            .btn-group-sm > .btn {
+                padding: 0.25rem 0.5rem;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img th:src="@{/images/logo.png}" src="/images/logo.png" alt="Logo" style="height: 40px; margin-right: 10px;">
+                Furniture & Interior Design
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="bi bi-house"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/furniture"><i class="bi bi-grid"></i> All Furniture</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/categories"><i class="bi bi-tags"></i> Categories</a>
+                    </li>
+                    <li class="nav-item" sec:authorize="isAuthenticated()">
+                        <a class="nav-link" href="/favorites"><i class="bi bi-heart"></i> Favorites</a>
+                    </li>
+                    <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                        <a class="nav-link" href="/furniture/new"><i class="bi bi-plus-circle"></i> Add Item</a>
+                    </li>
+                    <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                        <a class="nav-link" href="/categories/new"><i class="bi bi-plus-square"></i> Add Category</a>
+                    </li>
+                    <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                        <a class="nav-link" href="/admin/orders"><i class="bi bi-briefcase"></i> All Orders</a>
+                    </li>
+                    <li class="nav-item" sec:authorize="isAuthenticated()">
+                        <a class="nav-link" href="/orders"><i class="bi bi-receipt"></i> My Orders</a>
+                    </li>
+                    <li class="nav-item" sec:authorize="isAnonymous()">
+                        <a class="btn btn-outline-light ms-3" href="/login">
+                            <i class="bi bi-box-arrow-in-right"></i> Admin Login
+                        </a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <a class="btn btn-warning text-dark ms-2" th:href="@{/cart}">
+                            Cart <span th:if="${cart != null and cart.totalQuantity > 0}" class="badge bg-danger ms-2" th:text="${cart.totalQuantity}"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown" sec:authorize="isAuthenticated()">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle"></i> <span sec:authentication="name"></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="/" ><i class="bi bi-house"></i> Dashboard</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form action="/logout" method="post" style="display: inline;">
+                                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                                        <button type="submit" class="dropdown-item text-danger">
+                                            <i class="bi bi-box-arrow-right"></i> Logout
+                                        </button>
+                                    </form>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show container mt-3" role="alert">
+        <i class="bi bi-check-circle"></i> <span th:text="${successMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <main th:replace="${content}">
+        <!-- Content will be inserted here -->
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2024 Furniture & Interior Design. All rights reserved.</p>
+            <p class="mb-0">Created for Course Project</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

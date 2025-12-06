@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(title='Checkout', content=~{::content})}">
+<body>
+    <th:block th:fragment="content">
+        <div class="container my-5">
+            <h2>Checkout</h2>
+
+            <form th:action="@{/checkout}" th:object="${order}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            <label class="form-label">First Name</label>
+                            <input type="text" th:field="*{firstName}" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Middle Name</label>
+                            <input type="text" th:field="*{middleName}" class="form-control" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" th:field="*{lastName}" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone</label>
+                            <input type="text" th:field="*{phone}" class="form-control" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Additional Contact Person</label>
+                            <input type="text" th:field="*{additionalContactPerson}" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="col-md-8">
+                        <h5>Address</h5>
+                        <p>Primary address field is intentionally left out; use the fields below for details.</p>
+                        <div class="mb-3">
+                            <button type="button" class="btn btn-outline-secondary" id="toggleAddress">Address details <span class="bi bi-caret-down-fill ms-2"></span></button>
+                        </div>
+
+                        <div id="addressDetails" style="display:none;">
+                            <div class="mb-3">
+                                <label class="form-label">Apartment / Office</label>
+                                <input type="text" th:field="*{apartmentOrOffice}" class="form-control" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Entrance</label>
+                                <input type="text" th:field="*{entrance}" class="form-control" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Floor</label>
+                                <input type="text" th:field="*{floor}" class="form-control" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Door Phone</label>
+                                <input type="text" th:field="*{doorPhone}" class="form-control" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Notes</label>
+                                <textarea th:field="*{notes}" class="form-control"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-success">Place Order</button>
+                            <a href="/cart" class="btn btn-secondary ms-2">Back to Cart</a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <script>
+            document.getElementById('toggleAddress').addEventListener('click', function() {
+                const el = document.getElementById('addressDetails');
+                if (el.style.display === 'none') el.style.display = 'block'; else el.style.display = 'none';
+            });
+        </script>
+    </th:block>
+</body>
+</html>

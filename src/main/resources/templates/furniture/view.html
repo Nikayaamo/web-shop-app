@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:replace="~{layout :: layout(title=${item.name}, content=~{::content})}">
+<body>
+    <th:block th:fragment="content">
+        <div class="container my-5">
+            <!-- Breadcrumb -->
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Главная</a></li>
+                    <li class="breadcrumb-item"><a href="/furniture">Каталог</a></li>
+                    <li class="breadcrumb-item" th:if="${item.category != null}" th:text="${item.category.name}">Категория</li>
+                    <li class="breadcrumb-item" th:if="${item.category == null}">Категория</li>
+                    <li class="breadcrumb-item active" th:text="${item.name}">Товар</li>
+                </ol>
+            </nav>
+
+            <div class="row">
+                <!-- Gallery Section -->
+                <div class="col-lg-6">
+                    <!-- Main Image -->
+                    <div class="card mb-3">
+                        <div style="height: 500px; display: flex; align-items: center; justify-content: center; background-color: #f8f9fa; position: relative; overflow: hidden;">
+                            <img th:if="${item.imageUrl != null}" 
+                                 th:src="@{/images/furntimgs/{img}(img=${item.imageUrl})}"
+                                 th:alt="${item.name}"
+                                 id="mainImage"
+                                 style="width: 100%; height: 100%; object-fit: cover;">
+                            <i th:if="${item.imageUrl == null}" class="bi bi-image" style="font-size: 6rem; color: #ccc;"></i>
+
+                            <!-- Badges Overlay -->
+                            <div style="position: absolute; top: 10px; left: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
+                                <span th:if="${item.bestseller}" class="badge bg-danger" style="font-size: 0.85rem; padding: 8px 12px;">
+                                    <i class="bi bi-star-fill"></i> Хит продаж
+                                </span>
+                                <span th:if="${item.isNew}" class="badge bg-success" style="font-size: 0.85rem; padding: 8px 12px;">
+                                    <i class="bi bi-lightning-fill"></i> Новинка
+                                </span>
+                                <span th:if="${item.discountPercent > 0}" class="badge bg-warning text-dark" style="font-size: 0.85rem; padding: 8px 12px;">
+                                    <i class="bi bi-tag"></i> -<span th:text="${item.discountPercent}">0</span>%
+                                </span>
+                                <span th:if="${item.inStock}" class="badge bg-info" style="font-size: 0.85rem; padding: 8px 12px;">
+                                    <i class="bi bi-box-seam"></i> В наличии
+                                </span>
+                                <span th:if="${!item.inStock}" class="badge bg-secondary" style="font-size: 0.85rem; padding: 8px 12px;">
+                                    <i class="bi bi-x-circle"></i> Нет в наличии
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thumbnail Gallery -->
+                    <div class="row g-2">
+                        <div class="col-3" th:if="${item.imageUrl != null}">
+                            <img th:src="@{/images/furntimgs/{img}(img=${item.imageUrl})}"
+                                 th:alt="${item.name}"
+                                 class="img-thumbnail gallery-thumb"
+                                 style="height: 100px; object-fit: cover; cursor: pointer;"
+                                 onclick="changeMainImage(this)">
+                        </div>
+                        <div class="col-3" th:if="${item.imageUrl2 != null}">
+                            <img th:src="@{/images/furntimgs/{img}(img=${item.imageUrl2})}"
+                                 th:alt="${item.name}"
+                                 class="img-thumbnail gallery-thumb"
+                                 style="height: 100px; object-fit: cover; cursor: pointer;"
+                                 onclick="changeMainImage(this)">
+                        </div>
+                        <div class="col-3" th:if="${item.imageUrl3 != null}">
+                            <img th:src="@{/images/furntimgs/{img}(img=${item.imageUrl3})}"
+                                 th:alt="${item.name}"
+                                 class="img-thumbnail gallery-thumb"
+                                 style="height: 100px; object-fit: cover; cursor: pointer;"
+                                 onclick="changeMainImage(this)">
+                        </div>
+                        <div class="col-3" th:if="${item.imageUrl4 != null}">
+                            <img th:src="@{/images/furntimgs/{img}(img=${item.imageUrl4})}"
+                                 th:alt="${item.name}"
+                                 class="img-thumbnail gallery-thumb"
+                                 style="height: 100px; object-fit: cover; cursor: pointer;"
+                                 onclick="changeMainImage(this)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Info Section -->
+                <div class="col-lg-6">
+                    <h1 th:text="${item.name}" style="font-size: 2rem; font-weight: bold; margin-bottom: 15px;">Название товара</h1>
+
+                    <!-- Category -->
+                    <div class="mb-3" th:if="${item.category != null}">
+                        <span class="badge bg-primary" th:text="${item.category.name}">Категория</span>
+                    </div>
+
+                    <!-- Price Section -->
+                    <div class="mb-4">
+                        <div style="display: flex; align-items: baseline; gap: 12px;">
+                            <span style="font-size: 2.5rem; font-weight: bold; color: #28a745;">
+                                $<span th:text="${#numbers.formatDecimal(item.price, 1, 2)}">0.00</span>
+                            </span>
+                        </div>
+                        <p class="text-muted" th:if="${item.discountPercent > 0}" style="margin-top: 8px;">
+                            <small>Скидка <strong th:text="${item.discountPercent}" style="color: #d32f2f;">0</strong>%</small>
+                        </p>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Описание</h5>
+                            <p th:text="${item.description != null ? item.description : 'Описание недоступно'}">Описание товара</p>
+                        </div>
+                    </div>
+
+                    <!-- Stock Indicator -->
+                    <div th:class="${'alert mb-4 ' + (item.stockQuantity > 5 ? 'alert-info' : (item.stockQuantity > 0 ? 'alert-warning' : 'alert-danger'))}">
+                        <i th:class="${'bi ' + (item.stockQuantity > 0 ? 'bi-check-circle' : 'bi-exclamation-circle')}"></i>
+                        <span th:if="${item.stockQuantity > 0}">
+                            <strong>Осталось:</strong> <span th:text="${item.stockQuantity}">0</span> шт.
+                            <span th:if="${item.stockQuantity <= 5}" style="color: #d32f2f;"> – Спешите! Осталось мало</span>
+                        </span>
+                        <span th:if="${item.stockQuantity == 0}">
+                            <strong>К сожалению, товар временно не в наличии</strong>
+                        </span>
+                    </div>
+
+                    <!-- Characteristics Table -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0">Характеристики</h5>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-sm">
+                                <tbody>
+                                    <tr th:if="${item.width != null}">
+                                        <td style="width: 50%;"><strong>Ширина</strong></td>
+                                        <td th:text="${item.width}">—</td>
+                                    </tr>
+                                    <tr th:if="${item.depth != null}">
+                                        <td><strong>Глубина</strong></td>
+                                        <td th:text="${item.depth}">—</td>
+                                    </tr>
+                                    <tr th:if="${item.height != null}">
+                                        <td><strong>Высота</strong></td>
+                                        <td th:text="${item.height}">—</td>
+                                    </tr>
+                                    <tr th:if="${item.weight != null}">
+                                        <td><strong>Вес</strong></td>
+                                        <td th:text="${item.weight}">—</td>
+                                    </tr>
+                                    <tr th:if="${item.material != null}">
+                                        <td><strong>Материал корпуса</strong></td>
+                                        <td th:text="${item.material}">—</td>
+                                    </tr>
+                                    <tr th:if="${item.upholstery != null}">
+                                        <td><strong>Материал обивки</strong></td>
+                                        <td th:text="${item.upholstery}">—</td>
+                                    </tr>
+                                    <tr th:if="${item.color != null}">
+                                        <td><strong>Цвет</strong></td>
+                                        <td th:text="${item.color}">—</td>
+                                    </tr>
+                                    <tr th:if="${item.country != null}">
+                                        <td><strong>Страна производства</strong></td>
+                                        <td th:text="${item.country}">—</td>
+                                    </tr>
+                                    <tr th:if="${item.warranty != null}">
+                                        <td><strong>Гарантия</strong></td>
+                                        <td th:text="${item.warranty}">—</td>
+                                    </tr>
+                                    <tr th:if="${item.maxLoad != null}">
+                                        <td><strong>Макс. нагрузка</strong></td>
+                                        <td th:text="${item.maxLoad}">—</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-grid gap-2 mb-3">
+                        <form th:action="@{/cart/add/{id}(id=${item.id})}" method="post" th:if="${item.stockQuantity > 0}">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                            <button type="submit" class="btn btn-success btn-lg w-100">
+                                <i class="bi bi-bag-plus"></i> Добавить в корзину
+                            </button>
+                        </form>
+                        <button th:if="${item.stockQuantity == 0}" class="btn btn-secondary btn-lg w-100 disabled">
+                            <i class="bi bi-x-circle"></i> Нет в наличии
+                        </button>
+                    </div>
+
+                    <!-- Admin Actions -->
+                    <div class="d-grid gap-2 d-md-flex" sec:authorize="hasRole('ADMIN')">
+                        <a th:href="@{/furniture/{id}/edit(id=${item.id})}" class="btn btn-warning">
+                            <i class="bi bi-pencil"></i> Редактировать
+                        </a>
+                        <form th:action="@{/furniture/{id}/delete(id=${item.id})}" method="post" class="d-inline">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Вы уверены?')">
+                                <i class="bi bi-trash"></i> Удалить
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            .gallery-thumb:hover {
+                transform: scale(1.05);
+                box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            }
+        </style>
+
+        <script>
+            function changeMainImage(img) {
+                const mainImage = document.getElementById('mainImage');
+                mainImage.src = img.src;
+            }
+        </script>
+    </th:block>
+</body>
+</html>
+

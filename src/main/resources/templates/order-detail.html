@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(title='Order Detail', content=~{::content})}">
+<body>
+    <th:block th:fragment="content">
+        <div class="container my-5">
+            <h2>Order #<span th:text="${order.id}"></span></h2>
+            <p>Placed: <span th:text="${#temporals.format(order.createdAt, 'yyyy-MM-dd HH:mm')}"></span></p>
+            <p>Total: <strong th:text="'$' + ${#numbers.formatDecimal(order.totalPrice,1,2)}">$0.00</strong></p>
+            <p>Estimated delivery days: <strong th:text="${order.deliveryDays}"></strong></p>
+
+            <h4>Items</h4>
+            <div class="list-group mb-3">
+                <div th:each="it : ${order.items}" class="list-group-item d-flex align-items-center">
+                    <img th:if="${it.imageUrl != null}" th:src="@{'/images/furntimgs/' + ${it.imageUrl}}" style="width:80px; height:60px; object-fit:cover;" class="me-3">
+                    <div class="flex-grow-1">
+                        <h5 th:text="${it.name}">Name</h5>
+                        <p class="mb-1">Qty: <span th:text="${it.quantity}"></span></p>
+                        <p class="mb-1">Price: <span th:text="'$' + ${#numbers.formatDecimal(it.price,1,2)}"></span></p>
+                    </div>
+                </div>
+            </div>
+
+            <a href="/orders" class="btn btn-secondary">Back</a>
+        </div>
+    </th:block>
+</body>
+</html>

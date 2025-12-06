@@ -1,0 +1,16 @@
+# Allow search engine bots
+User-agent: *
+Allow: /
+Allow: /furniture
+Allow: /search
+Disallow: /admin
+Disallow: /cart
+Disallow: /checkout
+Disallow: /orders
+Disallow: /h2-console
+
+# Sitemap
+Sitemap: http://localhost:8080/sitemap.xml
+
+# Crawl delay (optional)
+Crawl-delay: 1

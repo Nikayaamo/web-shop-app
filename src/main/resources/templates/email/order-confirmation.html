@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подтверждение заказа</title>
+    <style>
+        body { font-family: Arial, sans-serif; color: #333; }
+        .container { max-width: 700px; margin: 0 auto; padding: 20px; }
+        .header { background: #f8fafc; padding: 20px; border-radius: 8px; text-align: center; }
+        .order-id { font-size: 1.2rem; font-weight: bold; }
+        .items { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        .items th, .items td { padding: 8px 6px; border-bottom: 1px solid #eee; }
+        .total { font-weight: bold; font-size: 1.1rem; margin-top: 12px; }
+        .footer { margin-top: 24px; font-size: 0.9rem; color: #666; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h2>Спасибо за Ваш заказ!</h2>
+        <div class="order-id">Номер заказа: <span th:text="${order.id}">#123</span></div>
+    </div>
+
+    <p>Здравствуйте, <span th:text="${order.firstName}">Покупатель</span>,</p>
+    <p>Мы получили ваш заказ. Ниже — краткая информация о нём:</p>
+
+    <table class="items">
+        <thead>
+        <tr>
+            <th align="left">Товар</th>
+            <th align="right">Цена</th>
+            <th align="right">Кол-во</th>
+            <th align="right">Итого</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${items}">
+            <td th:text="${item.name}">Название</td>
+            <td align="right" th:text="${#numbers.formatDecimal(item.price, 2, 'POINT')}">0.00</td>
+            <td align="right" th:text="${item.quantity}">1</td>
+            <td align="right" th:text="${#numbers.formatDecimal(item.price.multiply(T(java.math.BigDecimal).valueOf(item.quantity)), 2, 'POINT')}">0.00</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="total">Итого: <span th:text="${#numbers.formatDecimal(order.totalPrice, 2, 'POINT')}">0.00</span></div>
+
+    <p>Ожидаемая доставка: <strong th:text="${order.deliveryDays}">N</strong> дней</p>
+
+    <div class="footer">
+        <p>Если у вас есть вопросы — ответьте на это письмо или свяжитесь с нашей поддержкой.</p>
+        <p>С уважением,<br/>Команда Мебельного магазина</p>
+    </div>
+</div>
+</body>
+</html>

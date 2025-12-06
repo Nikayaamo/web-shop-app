@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(title='Order Confirmation', content=~{::content})}">
+<body>
+    <th:block th:fragment="content">
+        <div class="container my-5 text-center">
+            <h2>Thank you for your order!</h2>
+            <p>Processing your order...</p>
+
+            <div id="loader" class="my-4">
+                <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+            </div>
+
+            <div id="result" style="display:none;">
+                <h4>Estimated delivery time: <span id="days"></span> days</h4>
+                <a href="/" class="btn btn-primary mt-3">Back to Home</a>
+            </div>
+        </div>
+
+        <script>
+            // simulate fake loading then show delivery days
+            const deliveryDays = /*[[${deliveryDays}]]*/ 0;
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('result').style.display = 'block';
+                document.getElementById('days').textContent = deliveryDays;
+            }, 1800);
+        </script>
+    </th:block>
+</body>
+</html>

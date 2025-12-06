@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:replace="~{layout :: layout(title='My Favorites', content=~{::content})}">
+<body>
+    <th:block th:fragment="content">
+        <div class="container my-5">
+            <h2>My Favorites</h2>
+            <div th:if="${favorites == null or #lists.isEmpty(favorites)}">
+                <div class="alert alert-info">You have no favorites yet.</div>
+                <a href="/furniture" class="btn btn-primary">Go to catalog</a>
+            </div>
+            <div th:if="${favorites != null and !#lists.isEmpty(favorites)}">
+                <div class="row">
+                    <div th:each="fav : ${favorites}" class="col-md-3 mb-4">
+                        <div class="card">
+                            <div class="card-img-top d-flex align-items-center justify-content-center" 
+                                 style="height: 200px; overflow: hidden;"
+                                 th:if="${fav.furniture.imageUrl != null}">
+                                <img th:src="@{'/images/furntimgs/' + ${fav.furniture.imageUrl}}" 
+                                     style="width: 100%; height: 100%; object-fit: cover;" alt="Furniture">
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title" th:text="${fav.furniture.name}">Name</h5>
+                                <p class="price-tag" th:text="'$' + ${#numbers.formatDecimal(fav.furniture.price, 1, 2)}">$0.00</p>
+                                <a th:href="@{/furniture/{id}(id=${fav.furniture.id})}" class="btn btn-primary btn-sm">View</a>
+                                <form th:action="@{/favorites/remove/{furnitureId}(furnitureId=${fav.furniture.id})}" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </th:block>
+</body>
+</html>
